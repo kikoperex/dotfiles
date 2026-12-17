@@ -62,6 +62,9 @@ html = [
     { run = 'xdg-open %s', orphan = true, desc = "Open in browser", for = "linux" },
     { run = 'open %s',     orphan = true, desc = "Open in browser", for = "macos" },
 ]
+md = [
+    { run = 'mdfried %s', block = true, desc = "mdfried", for = "unix" },
+]
 
 [open]
 rules = [
@@ -71,6 +74,8 @@ rules = [
     { mime = "folder/*", use = [ "edit", "open", "reveal" ] },
     # HTML
     { mime = "{text/html,application/xhtml+xml}", use = [ "html", "reveal" ] },
+    # Markdown
+    { url = "*.{md,markdown,MD,MARKDOWN}", use = [ "md", "reveal" ] },
     # Text
     { mime = "text/*", use = [ "edit", "reveal" ] },
     # Image
